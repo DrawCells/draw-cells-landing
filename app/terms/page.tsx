@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { openApp } from "@/lib/app-url";
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="mb-10">
@@ -84,7 +85,7 @@ export default function TermsPage() {
             <Button
               variant="outline"
               className="bg-white hover:bg-slate-50"
-              onClick={() => window.open("https://app.scillustrate.io", "_blank")}
+              onClick={() => openApp()}
             >
               Start Creating
             </Button>
@@ -125,7 +126,7 @@ export default function TermsPage() {
               <Button
                 variant="outline"
                 className="w-full bg-white hover:bg-slate-50"
-                onClick={() => { window.open("https://app.scillustrate.io", "_blank"); setMenuOpen(false); }}
+                onClick={() => { openApp(); setMenuOpen(false); }}
               >
                 Start Creating
               </Button>

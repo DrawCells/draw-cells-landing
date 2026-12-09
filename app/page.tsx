@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { AnimatedBackground } from "@/components/animated-background";
+import { openApp } from "@/lib/app-url";
 
 const Logo = ({ className = "h-10" }: { className?: string }) => (
   // eslint-disable-next-line @next/next/no-img-element
@@ -86,7 +87,7 @@ export default function Home() {
             <Button
               variant="outline"
               className="bg-white hover:bg-slate-50"
-              onClick={() => window.open("https://app.scillustrate.io", "_blank")}
+              onClick={() => openApp()}
             >
               Start Creating
             </Button>
@@ -131,7 +132,7 @@ export default function Home() {
               <Button
                 variant="outline"
                 className="w-full bg-white hover:bg-slate-50"
-                onClick={() => { window.open("https://app.scillustrate.io", "_blank"); setMenuOpen(false); }}
+                onClick={() => { openApp(); setMenuOpen(false); }}
               >
                 Start Creating
               </Button>
@@ -162,7 +163,7 @@ export default function Home() {
                   <Button
                     size="lg"
                     className="bg-emerald-600 hover:bg-emerald-700 text-lg px-8 py-6"
-                    onClick={() => window.open("https://app.scillustrate.io", "_blank")}
+                    onClick={() => openApp()}
                   >
                     Start Creating →
                   </Button>
@@ -236,7 +237,7 @@ export default function Home() {
             <Button
               size="lg"
               className="bg-emerald-400 hover:bg-emerald-500 text-white px-10 py-6 text-lg"
-              onClick={() => window.open("https://app.scillustrate.io", "_blank")}
+              onClick={() => openApp()}
             >
               Start Creating →
             </Button>

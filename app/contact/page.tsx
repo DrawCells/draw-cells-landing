@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { openApp } from "@/lib/app-url";
 
 // To receive form submissions by email, sign up free at https://formspree.io
 // create a form, and replace "YOUR_FORM_ID" below with your form ID.
@@ -75,7 +76,7 @@ export default function ContactPage() {
           <Button
             variant="outline"
             className="bg-white hover:bg-slate-50"
-            onClick={() => window.open("https://app.scillustrate.io", "_blank")}
+            onClick={() => openApp()}
           >
             Start Creating
           </Button>

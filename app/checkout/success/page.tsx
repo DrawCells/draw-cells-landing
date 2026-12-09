@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { openApp } from "@/lib/app-url";
 
 function SuccessContent() {
   const params = useSearchParams();
@@ -56,7 +57,7 @@ function SuccessContent() {
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Button
           className="bg-emerald-600 hover:bg-emerald-700 text-white"
-          onClick={() => window.open("https://app.scillustrate.io", "_blank")}
+          onClick={() => openApp()}
         >
           Go to Scillustrate →
         </Button>

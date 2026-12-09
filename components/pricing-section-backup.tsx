@@ -4,6 +4,7 @@
 // and restore "pricing" to the Section type and IntersectionObserver array.
 
 import { Button } from "./ui/button";
+import { openApp } from "@/lib/app-url";
 
 {
   /* ── PRICING ── */
@@ -45,7 +46,7 @@ import { Button } from "./ui/button";
       <Button
         variant="outline"
         className="w-full border-emerald-400 text-emerald-700 hover:bg-emerald-50"
-        onClick={() => window.open("https://app.scillustrate.io", "_blank")}
+        onClick={() => openApp()}
       >
         Get Started Free
       </Button>
