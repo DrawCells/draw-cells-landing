@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { EmailLink } from "@/components/email-link";
 import { openApp } from "@/lib/app-url";
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -213,7 +214,7 @@ export default function TermsPage() {
         {/* 6. Custom Illustrations */}
         <Section title="6. Custom Illustrations">
           <P>
-            For fully bespoke illustration packages, where custom artwork is created exclusively for your organisation, please get in touch at <a href="mailto:sales@scillustrate.io" className="text-emerald-700 hover:underline">sales@scillustrate.io</a>.
+            For fully bespoke illustration packages, where custom artwork is created exclusively for your organisation, please get in touch at <EmailLink mailbox="sales" className="text-emerald-700 hover:underline" />.
           </P>
         </Section>
 
@@ -230,18 +231,18 @@ export default function TermsPage() {
             If you are unsure whether your intended use is permitted, or if you need a licence that falls outside the above, please get in touch. We are happy to discuss bespoke arrangements.
           </P>
           <div className="flex flex-wrap gap-3 mt-2">
-            <a
-              href="mailto:hello@scillustrate.io"
+            <EmailLink
+              mailbox="hello"
               className="inline-block px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors"
             >
               General enquiries
-            </a>
-            <a
-              href="mailto:sales@scillustrate.io"
+            </EmailLink>
+            <EmailLink
+              mailbox="sales"
               className="inline-block px-6 py-3 rounded-xl border border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-semibold text-sm transition-colors"
             >
               Enterprise licensing
-            </a>
+            </EmailLink>
           </div>
         </Section>
       </main>

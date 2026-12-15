@@ -5,6 +5,7 @@
  * You will also need to restore these state variables in the Home component:
  *   const [annualBilling, setAnnualBilling] = useState(true);
  *   const [industryPricing, setIndustryPricing] = useState(false);
+ * and import EmailLink from "@/components/email-link".
  */
 
 /*
@@ -36,9 +37,9 @@
           {!industryPricing && (
             <p className="text-center text-slate-500 text-sm -mt-4 mb-6">
               Education pricing requires verification of an academic email address at checkout. Annual re-verification is required to maintain eligibility.{" "}
-              <a href="mailto:hello@scillustrate.io" className="text-emerald-700 hover:underline">
+              <EmailLink mailbox="hello" className="text-emerald-700 hover:underline">
                 Questions? Get in touch.
-              </a>
+              </EmailLink>
             </p>
           )}
 

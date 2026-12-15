@@ -4,7 +4,8 @@
 // and restore "pricing" to the Section type and IntersectionObserver array.
 
 import { Button } from "./ui/button";
-import { openApp } from "@/lib/app-url";
+import { EmailLink } from "@/components/email-link";
+import { getSiteDomain, openApp } from "@/lib/app-url";
 
 {
   /* ── PRICING ── */
@@ -209,7 +210,7 @@ import { openApp } from "@/lib/app-url";
       <Button
         variant="outline"
         className="w-full bg-white text-slate-900 border-white hover:bg-slate-100"
-        onClick={() => (window.location.href = "mailto:sales@scillustrate.io")}
+        onClick={() => (window.location.href = `mailto:sales@${getSiteDomain()}`)}
       >
         Contact Sales
       </Button>
@@ -217,11 +218,11 @@ import { openApp } from "@/lib/app-url";
   </div>
   <p className="text-center text-slate-400 text-xs mt-8">
     All prices incl. VAT. Questions?{" "}
-    <a
-      href="mailto:hello@scillustrate.io"
+    <EmailLink
+      mailbox="hello"
       className="hover:text-slate-600 underline"
     >
       Get in touch.
-    </a>
+    </EmailLink>
   </p>
 </section>;
