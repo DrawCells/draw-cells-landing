@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { EmailLink } from "@/components/email-link";
+import { useSiteDomain } from "@/hooks/use-site-domain";
 import { openApp } from "@/lib/app-url";
 
 // To receive form submissions by email, sign up free at https://formspree.io
@@ -13,6 +15,7 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xredrnkk";
 type Status = "idle" | "submitting" | "success" | "error";
 
 export default function ContactPage() {
+  const domain = useSiteDomain();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -94,19 +97,19 @@ export default function ContactPage() {
         {/* Contact info */}
         <div className="grid sm:grid-cols-2 gap-4 mb-10">
           {[
-            { label: "General enquiries", email: "hello@scillustrate.io" },
-            { label: "Support", email: "support@scillustrate.io" },
-            { label: "Custom illustrations", email: "figures@scillustrate.io" },
-            { label: "Sales & licensing", email: "sales@scillustrate.io" },
-          ].map(({ label, email }) => (
-            <a
-              key={email}
-              href={`mailto:${email}`}
+            { label: "General enquiries", mailbox: "hello" },
+            { label: "Support", mailbox: "support" },
+            { label: "Custom illustrations", mailbox: "figures" },
+            { label: "Sales & licensing", mailbox: "sales" },
+          ].map(({ label, mailbox }) => (
+            <EmailLink
+              key={mailbox}
+              mailbox={mailbox}
               className="p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-sm transition-all group"
             >
               <p className="text-xs text-slate-400 mb-1">{label}</p>
-              <p className="text-sm font-medium text-emerald-700 group-hover:text-emerald-600">{email}</p>
-            </a>
+              <p className="text-sm font-medium text-emerald-700 group-hover:text-emerald-600">{mailbox}@{domain}</p>
+            </EmailLink>
           ))}
         </div>
 
@@ -176,7 +179,7 @@ export default function ContactPage() {
 
             {status === "error" && (
               <p className="text-rose-500 text-sm">
-                Something went wrong. Please try again or email us directly at hello@scillustrate.io
+                Something went wrong. Please try again or email us directly at hello@{domain}
               </p>
             )}
 

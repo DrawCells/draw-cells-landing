@@ -1,4 +1,5 @@
-const FALLBACK_APP_URL = "https://app.scillustrate.io";
+export const FALLBACK_DOMAIN = "scillustrate.io";
+const FALLBACK_APP_URL = `https://app.${FALLBACK_DOMAIN}`;
 const BRAND = "scillustrate.";
 
 /**
@@ -14,6 +15,17 @@ export function getRootDomain(hostname: string): string | null {
   if (i === -1 || (i > 0 && host[i - 1] !== ".")) return null;
   if (i + BRAND.length >= host.length) return null; // nothing after "scillustrate."
   return host.slice(i);
+}
+
+/**
+ * Returns the root domain of the current page (beta.scillustrate.tech ->
+ * scillustrate.tech). Falls back to scillustrate.io on localhost, other hosts,
+ * or during SSR. To render it, use the useSiteDomain hook instead, which avoids
+ * hydration mismatches.
+ */
+export function getSiteDomain(): string {
+  if (typeof window === "undefined") return FALLBACK_DOMAIN;
+  return getRootDomain(window.location.hostname) ?? FALLBACK_DOMAIN;
 }
 
 /**
